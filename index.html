@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0c10" />
+  <title>Klimmzugfokus – OK/UK Trainingsplan</title>
+  <style>
+    :root {
+      --bg: #090b0f;
+      --bg-soft: #0f1319;
+      --surface: rgba(19, 24, 32, .88);
+      --surface-2: #171d26;
+      --surface-3: #202836;
+      --text: #f6f8fb;
+      --muted: #98a3b3;
+      --line: rgba(255,255,255,.09);
+      --accent: #b7ff3c;
+      --accent-2: #74d8ff;
+      --accent-3: #a98cff;
+      --danger: #ff6f7d;
+      --warning: #ffc95c;
+      --success: #72e6a0;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #edf1f5;
+      --bg-soft: #f8fafc;
+      --surface: rgba(255,255,255,.92);
+      --surface-2: #ffffff;
+      --surface-3: #e9eef4;
+      --text: #10141a;
+      --muted: #657182;
+      --line: rgba(15,20,27,.10);
+      --accent: #6aaa00;
+      --accent-2: #0089bd;
+      --accent-3: #7358d6;
+      --shadow: 0 20px 60px rgba(35,45,58,.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 82% -5%, rgba(183,255,60,.13), transparent 32%),
+        radial-gradient(circle at -5% 30%, rgba(116,216,255,.11), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 112px;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .app-shell { width: min(1180px, 100%); margin: 0 auto; padding: 20px 18px 44px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: max(14px, env(safe-area-inset-top)) 0 12px;
+      background: linear-gradient(to bottom, var(--bg) 65%, transparent);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 14px;
+      display: grid; place-items: center;
+      color: #0b0d10;
+      background: linear-gradient(135deg, var(--accent), #e8ff8c);
+      box-shadow: 0 9px 30px rgba(183,255,60,.20);
+      font-weight: 950;
+      transform: rotate(-3deg);
+    }
+    .brand-title { font-size: 14px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .icon-btn {
+      width: 42px; height: 42px; border-radius: 14px;
+      border: 1px solid var(--line); background: var(--surface);
+      cursor: pointer; display: grid; place-items: center;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .icon-btn:hover { transform: translateY(-2px); border-color: rgba(183,255,60,.45); }
+
+    .view { display: none; animation: fade .24s ease; }
+    .view.active { display: block; }
+    @keyframes fade { from { opacity: .35; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(27,34,43,.97), rgba(12,15,20,.95));
+      border-radius: 30px;
+      padding: clamp(24px, 5vw, 54px);
+      box-shadow: var(--shadow);
+      min-height: 330px;
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: end;
+      gap: 24px;
+    }
+    html[data-theme="light"] .hero { background: linear-gradient(145deg, #ffffff, #edf3f8); }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 340px; height: 340px; border-radius: 50%;
+      right: -90px; top: -100px;
+      border: 44px solid rgba(183,255,60,.09);
+      box-shadow: inset 0 0 0 25px rgba(116,216,255,.05);
+    }
+    .hero::after {
+      content: "PULL";
+      position: absolute;
+      right: 24px; bottom: -34px;
+      font-size: clamp(90px, 15vw, 190px);
+      line-height: .8; font-weight: 1000; letter-spacing: -.07em;
+      color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.07);
+      pointer-events: none;
+    }
+    .eyebrow { color: var(--accent); font-weight: 850; text-transform: uppercase; letter-spacing: .13em; font-size: 12px; }
+    h1 { margin: 12px 0 14px; max-width: 760px; font-size: clamp(38px, 7vw, 78px); line-height: .94; letter-spacing: -.055em; }
+    .hero p { color: var(--muted); max-width: 670px; font-size: clamp(15px, 2vw, 18px); line-height: 1.6; margin: 0; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; position: relative; z-index: 2; }
+
+    .btn {
+      border: 0; border-radius: 15px; padding: 13px 17px;
+      cursor: pointer; font-weight: 850; transition: transform .18s ease, opacity .18s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #0a0d10; }
+    .btn-secondary { background: var(--surface-3); border: 1px solid var(--line); }
+    .btn-ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+    .btn-small { padding: 9px 12px; border-radius: 12px; font-size: 13px; }
+
+    .hero-stat {
+      position: relative; z-index: 2;
+      justify-self: end;
+      width: min(260px, 100%);
+      background: rgba(8,10,14,.54); border: 1px solid var(--line);
+      border-radius: 24px; padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+    html[data-theme="light"] .hero-stat { background: rgba(255,255,255,.65); }
+    .big-number { font-size: 62px; line-height: .95; font-weight: 950; letter-spacing: -.06em; }
+    .stat-label { color: var(--muted); margin-top: 5px; }
+    .mini-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .mini-row b { color: var(--accent); }
+
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 38px 2px 16px; }
+    .section-head h2 { margin: 0; font-size: clamp(24px, 4vw, 36px); letter-spacing: -.04em; }
+    .section-head p { margin: 7px 0 0; color: var(--muted); }
+
+    .cycle-grid { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 10px; }
+    .cycle-card {
+      min-height: 164px; padding: 16px; border-radius: 20px; border: 1px solid var(--line);
+      background: var(--surface); cursor: pointer; text-align: left;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .cycle-card:hover { transform: translateY(-4px); border-color: rgba(183,255,60,.4); }
+    .cycle-card.rest { opacity: .7; }
+    .cycle-card.active-cycle { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .cycle-day { color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: .12em; font-weight: 800; }
+    .cycle-icon { width: 36px; height: 36px; margin: 13px 0; border-radius: 12px; background: var(--surface-3); display: grid; place-items: center; font-size: 18px; }
+    .cycle-card strong { font-size: 15px; line-height: 1.2; }
+    .cycle-card small { display: block; margin-top: 6px; color: var(--muted); line-height: 1.35; }
+
+    .dashboard-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 16px; margin-top: 16px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+    .panel h3 { margin: 0 0 5px; font-size: 20px; }
+    .panel-sub { color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+    .focus-lines { display: grid; gap: 13px; margin-top: 18px; }
+    .focus-line { display: grid; grid-template-columns: 125px 1fr 38px; gap: 10px; align-items: center; font-size: 13px; }
+    .track { height: 9px; background: var(--surface-3); border-radius: 99px; overflow: hidden; }
+    .track > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); border-radius: inherit; }
+    .focus-line b { text-align: right; }
+
+    .coach-note { display: flex; gap: 13px; align-items: flex-start; margin-top: 18px; padding: 16px; border-radius: 17px; background: linear-gradient(135deg, rgba(183,255,60,.11), rgba(116,216,255,.08)); border: 1px solid rgba(183,255,60,.18); }
+    .note-dot { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #0a0d10; font-weight: 950; }
+    .coach-note p { margin: 0; line-height: 1.5; color: var(--muted); font-size: 14px; }
+
+    .workout-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; margin: 4px 0 18px;
+    }
+    .segmented { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .segmented::-webkit-scrollbar { display: none; }
+    .seg-btn { white-space: nowrap; padding: 11px 14px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; color: var(--muted); font-weight: 800; }
+    .seg-btn.active { color: #0b0d10; background: var(--accent); border-color: var(--accent); }
+
+    .workout-header {
+      border: 1px solid var(--line); border-radius: 28px; padding: 24px;
+      background: linear-gradient(135deg, var(--surface-2), var(--surface));
+      display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center;
+      margin-bottom: 14px;
+    }
+    .workout-header h2 { margin: 5px 0 7px; font-size: clamp(28px, 5vw, 48px); letter-spacing: -.045em; }
+    .workout-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 7px 10px; border-radius: 999px; background: var(--surface-3); color: var(--muted); font-size: 12px; font-weight: 750; border: 1px solid var(--line); }
+    .session-progress { min-width: 160px; }
+    .progress-top { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+    .session-bar { height: 11px; background: var(--surface-3); border-radius: 999px; overflow: hidden; }
+    .session-bar span { height: 100%; display: block; width: 0%; background: var(--accent); transition: width .3s ease; }
+
+    .exercise-list { display: grid; gap: 11px; }
+    .exercise-card { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); overflow: hidden; transition: border-color .2s ease, opacity .2s ease; }
+    .exercise-card.completed { opacity: .62; border-color: rgba(114,230,160,.4); }
+    .exercise-main { display: grid; grid-template-columns: 42px 1fr auto; gap: 13px; align-items: center; padding: 15px; }
+    .exercise-index { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; background: var(--surface-3); color: var(--muted); font-weight: 900; }
+    .exercise-title { font-weight: 850; line-height: 1.27; }
+    .exercise-stats { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .stat-chip { color: var(--muted); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 5px 8px; font-size: 12px; }
+    .stat-chip strong { color: var(--text); }
+    .set-checks { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: end; }
+    .set-check { width: 34px; height: 34px; border: 1px solid var(--line); background: var(--surface-3); border-radius: 11px; cursor: pointer; display: grid; place-items: center; color: transparent; font-weight: 900; transition: .18s ease; }
+    .set-check.checked { background: var(--success); color: #07100b; border-color: var(--success); transform: scale(.95); }
+    .exercise-actions { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 0 15px 14px 70px; }
+    .link-btn { background: none; border: 0; color: var(--accent-2); cursor: pointer; padding: 0; font-weight: 750; font-size: 13px; }
+    .timer-btn { border: 1px solid var(--line); background: var(--surface-3); border-radius: 10px; padding: 7px 10px; cursor: pointer; font-size: 12px; color: var(--muted); }
+    .exercise-note { display: none; padding: 0 15px 16px 70px; color: var(--muted); line-height: 1.55; font-size: 14px; }
+    .exercise-note.open { display: block; }
+
+    .rest-view-card { text-align: center; padding: 44px 24px; }
+    .rest-icon { width: 84px; height: 84px; display: grid; place-items: center; margin: 0 auto 18px; border-radius: 28px; background: linear-gradient(135deg, rgba(116,216,255,.18), rgba(169,140,255,.17)); font-size: 35px; }
+    .rest-view-card h2 { font-size: 38px; margin: 0 0 10px; }
+    .rest-list { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 28px; text-align: left; }
+    .rest-item { padding: 16px; border: 1px solid var(--line); background: var(--surface-2); border-radius: 16px; }
+    .rest-item b { display: block; margin-bottom: 5px; }
+    .rest-item span { color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+    .pull-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .pull-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .pull-card.highlight { background: linear-gradient(145deg, rgba(183,255,60,.14), var(--surface)); border-color: rgba(183,255,60,.32); }
+    .pull-label { font-size: 11px; text-transform: uppercase; letter-spacing: .13em; color: var(--accent); font-weight: 850; }
+    .pull-card h3 { margin: 8px 0 5px; font-size: 25px; }
+    .rep-range { font-size: 44px; font-weight: 950; letter-spacing: -.05em; margin: 18px 0 5px; }
+    .pull-steps { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 11px; }
+    .pull-steps li { display: grid; grid-template-columns: 28px 1fr; gap: 9px; color: var(--muted); line-height: 1.45; }
+    .pull-steps span { width: 26px; height: 26px; border-radius: 9px; background: var(--surface-3); color: var(--text); display: grid; place-items: center; font-size: 12px; font-weight: 900; }
+
+    .tracker { margin-top: 16px; }
+    .tracker-block { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .tracker-row { display: grid; grid-template-columns: 1.2fr repeat(3, .7fr); gap: 8px; align-items: end; margin-top: 10px; }
+    .field label { display: block; color: var(--muted); font-size: 11px; margin-bottom: 6px; }
+    .field input { width: 100%; border: 1px solid var(--line); background: var(--bg-soft); color: var(--text); border-radius: 12px; padding: 11px 10px; outline: none; }
+    .field input:focus { border-color: var(--accent); }
+    .recommendation { margin-top: 12px; border-radius: 14px; padding: 13px; color: var(--muted); background: var(--surface-3); font-size: 13px; line-height: 1.45; }
+    .recommendation.ready { color: #08110b; background: var(--success); font-weight: 800; }
+
+    .volume-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
+    .volume-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 17px; }
+    .volume-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .volume-top b { font-size: 15px; }
+    .volume-number { font-size: 23px; font-weight: 950; color: var(--accent); }
+    .volume-bar { margin-top: 13px; height: 8px; background: var(--surface-3); border-radius: 99px; overflow: hidden; }
+    .volume-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+    .volume-note { color: var(--muted); font-size: 12px; margin-top: 9px; line-height: 1.35; }
+
+    .rules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 16px; }
+    .rule-card { border: 1px solid var(--line); background: var(--surface); border-radius: 18px; padding: 18px; }
+    .rule-number { color: var(--accent); font-size: 12px; font-weight: 950; letter-spacing: .1em; }
+    .rule-card h3 { margin: 9px 0 7px; }
+    .rule-card p { color: var(--muted); line-height: 1.5; font-size: 14px; margin: 0; }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%; transform: translateX(-50%);
+      bottom: max(14px, env(safe-area-inset-bottom));
+      z-index: 50;
+      width: min(600px, calc(100% - 24px));
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 5px;
+      padding: 7px;
+      background: rgba(16,20,27,.88);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 55px rgba(0,0,0,.38);
+    }
+    html[data-theme="light"] .bottom-nav { background: rgba(255,255,255,.86); }
+    .nav-btn { border: 0; background: transparent; border-radius: 16px; cursor: pointer; padding: 10px 5px; color: var(--muted); display: grid; place-items: center; gap: 4px; font-size: 10px; font-weight: 800; }
+    .nav-btn svg { width: 20px; height: 20px; }
+    .nav-btn.active { color: #0b0d10; background: var(--accent); }
+
+    .timer-toast {
+      position: fixed; left: 50%; transform: translateX(-50%) translateY(30px); bottom: 105px; z-index: 80;
+      background: var(--text); color: var(--bg); border-radius: 18px; padding: 12px 16px;
+      display: flex; align-items: center; gap: 12px; min-width: 250px; justify-content: space-between;
+      opacity: 0; pointer-events: none; transition: .25s ease; box-shadow: var(--shadow); font-weight: 850;
+    }
+    .timer-toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .timer-toast button { border: 0; border-radius: 10px; padding: 7px 9px; background: rgba(127,127,127,.2); color: inherit; cursor: pointer; }
+
+    .footer-note { color: var(--muted); text-align: center; font-size: 12px; margin-top: 34px; line-height: 1.5; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: 390px; }
+      .hero-stat { justify-self: start; }
+      .cycle-grid { grid-template-columns: repeat(4,1fr); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .rules-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .app-shell { padding-left: 13px; padding-right: 13px; }
+      .hero { border-radius: 24px; padding: 27px 20px; }
+      .cycle-grid { grid-template-columns: repeat(2,1fr); }
+      .cycle-card:last-child { grid-column: span 2; min-height: 130px; }
+      .workout-header { grid-template-columns: 1fr; }
+      .session-progress { min-width: 0; }
+      .exercise-main { grid-template-columns: 35px 1fr; }
+      .exercise-index { width: 34px; height: 34px; }
+      .set-checks { grid-column: 1 / -1; justify-content: start; padding-left: 47px; }
+      .exercise-actions, .exercise-note { padding-left: 62px; }
+      .pull-grid, .volume-grid { grid-template-columns: 1fr; }
+      .tracker-row { grid-template-columns: 1fr repeat(3, .72fr); }
+      .rest-list { grid-template-columns: 1fr 1fr; }
+      .focus-line { grid-template-columns: 105px 1fr 32px; }
+    }
+    @media (max-width: 430px) {
+      .brand-sub { display: none; }
+      .hero-stat { width: 100%; }
+      .big-number { font-size: 50px; }
+      .tracker-row { grid-template-columns: 1fr; }
+      .tracker-row .field:first-child { grid-column: 1 / -1; }
+      .tracker-row .field:not(:first-child) { display: inline-block; }
+      .rest-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <div>
+          <div class="brand-title">Cedrics Training</div>
+          <div class="brand-sub">OK/UK · Klimmzugfokus · McFit Lünen</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeToggle" aria-label="Darstellung wechseln" title="Hell/Dunkel wechseln">☼</button>
+    </header>
+
+    <main>
+      <section id="overview" class="view active">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">Aktueller Trainingsblock</div>
+            <h1>Mehr Rückenbreite.<br>Mehr Klimmzüge.</h1>
+            <p>Ein klarer OK/UK-Zyklus für Muskelaufbau, Kraft und Ästhetik – mit sechs hochwertigen Klimmzug-Sätzen pro Durchlauf, ohne das Rückenvolumen unnötig aufzublähen.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-open-workout="day1">Training öffnen →</button>
+              <button class="btn btn-secondary" data-nav="pullups">Klimmzug-Progression</button>
+            </div>
+          </div>
+          <div class="hero-stat">
+            <div class="big-number">6</div>
+            <div class="stat-label">Klimmzug-Arbeitssätze pro Runde</div>
+            <div class="mini-row"><span>Rücken gesamt</span><b>12 Sätze</b></div>
+            <div class="mini-row"><span>Ziel-RIR</span><b>1–2</b></div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div><h2>Dein Trainingszyklus</h2><p>Nicht starr in sieben Kalendertage pressen – Erholung entscheidet.</p></div>
+        </div>
+        <div class="cycle-grid" id="cycleGrid"></div>
+
+        <div class="dashboard-grid">
+          <div class="panel">
+            <h3>Prioritäten im Block</h3>
+            <div class="panel-sub">Die größten Ressourcen gehen bewusst an Oberkörperästhetik und Klimmzugleistung.</div>
+            <div class="focus-lines">
+              <div class="focus-line"><span>Rücken / Lats</span><div class="track"><span style="width:100%"></span></div><b>12</b></div>
+              <div class="focus-line"><span>Brust</span><div class="track"><span style="width:92%"></span></div><b>11</b></div>
+              <div class="focus-line"><span>Seitliche Schulter</span><div class="track"><span style="width:67%"></span></div><b>8</b></div>
+              <div class="focus-line"><span>Quadrizeps</span><div class="track"><span style="width:67%"></span></div><b>8</b></div>
+              <div class="focus-line"><span>Arme direkt</span><div class="track"><span style="width:50%"></span></div><b>6</b></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Heute wichtig</h3>
+            <div class="panel-sub">Der Plan funktioniert über messbare, technisch saubere Progression – nicht über maximalen Muskelkater.</div>
+            <div class="coach-note">
+              <div class="note-dot">!</div>
+              <p><strong style="color:var(--text)">Klimmzüge zählen nur bei vergleichbarer Ausführung.</strong><br>Kontrollierte Streckung, kein Kipping, gleiche ROM. Mehr Wiederholungen mit deutlich mehr Schwung sind kein echter Fortschritt.</p>
+            </div>
+            <div class="coach-note">
+              <div class="note-dot">↗</div>
+              <p><strong style="color:var(--text)">Double Progression:</strong><br>Erst Wiederholungen im Zielbereich steigern, dann Gewicht erhöhen und wieder unten im Bereich starten.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="workout" class="view">
+        <div class="section-head">
+          <div><div class="eyebrow">Training</div><h2>Einheit auswählen</h2><p>Sätze abhaken, Technik anzeigen und Pausentimer starten.</p></div>
+          <button class="btn btn-ghost btn-small" id="resetSession">Einheit zurücksetzen</button>
+        </div>
+        <div class="workout-toolbar">
+          <div class="segmented" id="workoutTabs"></div>
+        </div>
+        <div id="workoutContent"></div>
+      </section>
+
+      <section id="pullups" class="view">
+        <div class="section-head">
+          <div><div class="eyebrow">Spezifische Progression</div><h2>Klimmzugfokus</h2><p>Ein schwerer und ein volumenorientierter Reiz pro Trainingsrunde.</p></div>
+        </div>
+        <div class="pull-grid">
+          <article class="pull-card highlight">
+            <div class="pull-label">Tag 1 · Schwer</div>
+            <h3>Klimmzüge mit Zusatzgewicht</h3>
+            <div class="rep-range">3 × 5–8</div>
+            <div class="panel-sub">Neutraler Griff oder Obergriff · 1–2 RIR · 2,5–3 Minuten Pause</div>
+            <ul class="pull-steps">
+              <li><span>1</span><div>Mit ungefähr <strong style="color:var(--text)">2,5–5 kg</strong> Zusatzgewicht starten.</div></li>
+              <li><span>2</span><div>Wiederholungen bei gleicher ROM und ohne Kipping steigern.</div></li>
+              <li><span>3</span><div>Bei <strong style="color:var(--text)">8 / 8 / 8</strong> und 1–2 RIR um etwa 1,25–2,5 kg erhöhen.</div></li>
+            </ul>
+          </article>
+          <article class="pull-card">
+            <div class="pull-label">Tag 4 · Volumen</div>
+            <h3>Klimmzüge mit Körpergewicht</h3>
+            <div class="rep-range">3 × 8–12</div>
+            <div class="panel-sub">Mittlerer oder neutraler Griff · 1–2 RIR · 2–3 Minuten Pause</div>
+            <ul class="pull-steps">
+              <li><span>1</span><div>Zuerst die <strong style="color:var(--text)">Gesamtwiederholungen</strong> erhöhen.</div></li>
+              <li><span>2</span><div>Beispiel: 12/10/9 → 12/11/10 → 12/12/11.</div></li>
+              <li><span>3</span><div>Bei <strong style="color:var(--text)">12 / 12 / 12</strong> kleines Zusatzgewicht oder noch strengere Ausführung.</div></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="panel tracker">
+          <h3>Klimmzug-Check</h3>
+          <div class="panel-sub">Trage die drei Arbeitssätze ein. Die Eingaben bleiben lokal in deinem Browser gespeichert.</div>
+          <div class="tracker-block">
+            <strong>Schwerer Tag</strong>
+            <div class="tracker-row">
+              <div class="field"><label>Zusatzgewicht (kg)</label><input id="heavyWeight" type="number" min="0" step="0.25" placeholder="z. B. 5" /></div>
+              <div class="field"><label>Satz 1</label><input id="heavy1" type="number" min="0" max="30" placeholder="8" /></div>
+              <div class="field"><label>Satz 2</label><input id="heavy2" type="number" min="0" max="30" placeholder="7" /></div>
+              <div class="field"><label>Satz 3</label><input id="heavy3" type="number" min="0" max="30" placeholder="6" /></div>
+            </div>
+            <div class="recommendation" id="heavyRec">Ziel: alle drei Sätze schrittweise auf 8 Wiederholungen bringen.</div>
+          </div>
+          <div class="tracker-block">
+            <strong>Volumentag</strong>
+            <div class="tracker-row">
+              <div class="field"><label>Variante / Notiz</label><input id="volumeNote" type="text" placeholder="Neutralgriff, Körpergewicht" /></div>
+              <div class="field"><label>Satz 1</label><input id="volume1" type="number" min="0" max="30" placeholder="12" /></div>
+              <div class="field"><label>Satz 2</label><input id="volume2" type="number" min="0" max="30" placeholder="10" /></div>
+              <div class="field"><label>Satz 3</label><input id="volume3" type="number" min="0" max="30" placeholder="9" /></div>
+            </div>
+            <div class="recommendation" id="volumeRec">Ziel: Gesamtwiederholungen steigern, bis 12 / 12 / 12 sauber erreicht sind.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="volume" class="view">
+        <div class="section-head">
+          <div><div class="eyebrow">Trainingsdosis</div><h2>Volumen auf einen Blick</h2><p>Direkte Arbeitssätze pro Trainingsrunde.</p></div>
+        </div>
+        <div class="volume-grid" id="volumeGrid"></div>
+
+        <div class="section-head">
+          <div><h2>Die drei wichtigsten Regeln</h2></div>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-card"><div class="rule-number">REGEL 01</div><h3>Technik bleibt vergleichbar</h3><p>Progression gilt nur bei ähnlicher ROM, Kontrolle und Bewegungsausführung. Abkürzen ist kein stärker werden.</p></div>
+          <div class="rule-card"><div class="rule-number">REGEL 02</div><h3>Meist 1–2 RIR</h3><p>Grundübungen nicht unnötig bis zum Versagen treiben. Sichere Isolationsübungen dürfen im letzten Satz gelegentlich auf 0–1 RIR gehen.</p></div>
+          <div class="rule-card"><div class="rule-number">REGEL 03</div><h3>Erholung vor Kalender</h3><p>Nach Tag 5 mindestens ein Ruhetag. Bei müden Beinen, Rückenstreckern, Schultern oder Ellenbogen lieber einen zweiten nehmen.</p></div>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <h3>Deload nur bei Bedarf</h3>
+          <div class="panel-sub">Kein automatischer Deload nach vier Wochen. Sinnvoll wird er, wenn mehrere Warnzeichen gleichzeitig auftreten: Leistungsabfall über mehrere Einheiten, gereizte Gelenke/Sehnen, ungewöhnlich lange Ermüdung, sinkende Motivation oder schlechter Schlaf. Dann Satzanzahl um etwa 40–50 % senken und bei 3–4 RIR trainieren.</div>
+        </div>
+      </section>
+    </main>
+
+    <div class="footer-note">Die Seite speichert Checklisten und Klimmzug-Eingaben ausschließlich lokal im Browser.</div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Hauptnavigation">
+    <button class="nav-btn active" data-nav="overview" aria-label="Übersicht">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span>Übersicht</span>
+    </button>
+    <button class="nav-btn" data-nav="workout" aria-label="Training">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span>Training</span>
+    </button>
+    <button class="nav-btn" data-nav="pullups" aria-label="Klimmzüge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M7 5v4M17 5v4"/><path d="M8 9c0 4 1.5 8 4 10 2.5-2 4-6 4-10"/></svg><span>Klimmzüge</span>
+    </button>
+    <button class="nav-btn" data-nav="volume" aria-label="Volumen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19V3"/></svg><span>Volumen</span>
+    </button>
+  </nav>
+
+  <div class="timer-toast" id="timerToast"><span id="timerText">Pause 01:30</span><button id="timerCancel">Stop</button></div>
+
+  <script>
+    const workouts = {
+      day1: {
+        label: 'Tag 1', title: 'Oberkörper schwer', focus: 'Schwere Brust- und Rückenarbeit · Schulterbreite', duration: 'ca. 75–95 Min.', type: 'Schwer',
+        exercises: [
+          {name:'Schräge Brustpresse', sets:3, reps:'6–8', rir:'1–2', rest:'2,5–3 min', sec:165, note:'Schulterblätter stabil halten, kontrollierte Dehnung nutzen und keine erzwungene maximale Tiefe.'},
+          {name:'Klimmzüge mit leichtem Zusatzgewicht', sets:3, reps:'5–8', rir:'1–2', rest:'2,5–3 min', sec:165, note:'Neutraler Griff oder Obergriff. Mit etwa 2,5–5 kg starten. Kontrolliert gestreckte Arme, Brust leicht anheben, Ellbogen nach unten ziehen, kein Kipping. Körpergewicht 6–10 ist eine gute Ausweichoption.'},
+          {name:'Brustpresse', sets:2, reps:'8–10', rir:'1–2', rest:'2–3 min', sec:150, note:'Griffe dürfen ungefähr auf Schulterhöhe liegen, wenn das für die Schulter angenehmer ist. Oberarme nur so weit nach hinten, wie die Brustspannung schmerzfrei bleibt.'},
+          {name:'Brustgestütztes Rudern', sets:3, reps:'8–10', rir:'1–2', rest:'2–3 min', sec:150, note:'Ellbogen etwa 45–60° nach außen führen. Bewusst stärker auf oberen Rücken und hintere Schulter ausrichten.'},
+          {name:'Seitheben an Kabel oder Maschine', sets:4, reps:'12–20', rir:'1–2', rest:'60–90 s', sec:75, note:'Ohne Schwung starten. Der letzte Satz darf gelegentlich bis ungefähr 0–1 RIR gehen.'},
+          {name:'Butterfly Reverse', sets:2, reps:'12–20', rir:'1–2', rest:'60–90 s', sec:75, note:'Schulterblätter kontrollieren und die Bewegung nicht mit übertriebener Rückenstreckung abkürzen.'},
+          {name:'Bauchmaschine', sets:2, reps:'10–15', rir:'1–2', rest:'60–90 s', sec:75, note:'Wirbelsäule kontrolliert einrollen, nicht nur aus der Hüfte ziehen.'}
+        ]
+      },
+      day2: {
+        label: 'Tag 2', title: 'Unterkörper + Arme schwer', focus: 'Kraftorientierter Unterkörper · frische Arme · Unterarme', duration: 'ca. 85–110 Min.', type: 'Schwer',
+        exercises: [
+          {name:'Klassisches Kreuzheben ODER rumänisches Kreuzheben', sets:3, displaySets:'2 / 3', reps:'4–6 / 6–10', rir:'2–3 / 1–2', rest:'3–4 min', sec:210, note:'Für mindestens 6–8 Wochen nur eine Variante wählen: klassisch 2×4–6 für Kraft oder RDL 3×6–10 für Hypertrophie. Nicht beide Varianten im selben Block schwer trainieren.'},
+          {name:'Reverse V-Squat / Beinpresse / Multipresse', sets:3, reps:'6–10', rir:'1–2', rest:'2,5–3 min', sec:165, note:'Die stabilste Variante wählen und 6–8 Wochen beibehalten. Nach schwerem Kreuzheben ist Stabilität wichtiger als freie Bewegungskomplexität.'},
+          {name:'Beinbeugen sitzend', sets:3, reps:'8–12', rir:'1–2', rest:'90–120 s', sec:105, note:'Becken stabil halten, kontrollierte Dehnung zulassen und die Negativphase nicht fallen lassen.'},
+          {name:'Preacher Curl einarmig', sets:3, reps:'8–12', rir:'1–2', rest:'90–120 s', sec:105, note:'Oberarm ruhig halten, Ellbogen nicht aus dem Polster heben und unten nicht in die Gelenkposition fallen.'},
+          {name:'Trizepsstrecken über Kopf am Kabel', sets:3, reps:'8–12', rir:'1–2', rest:'90–120 s', sec:105, note:'Oberarme stabil halten und eine schmerzfreie Dehnung des langen Trizepskopfs nutzen.'},
+          {name:'Wadenheben stehend', sets:3, reps:'8–12', rir:'1–2', rest:'90–120 s', sec:105, note:'Unten kontrolliert dehnen, oben vollständig strecken, ohne zu federn.'},
+          {name:'KH-Handgelenkcurls auf Bank – Untergriff', sets:2, reps:'12–20', rir:'1–2', rest:'60–90 s', sec:75, note:'Unterarme vollständig auflegen, Handflächen nach oben. Nur das Handgelenk bewegen; keine erzwungene Maximal-ROM.'},
+          {name:'KH-Handgelenkcurls auf Bank – Obergriff', sets:2, reps:'15–25', rir:'1–2', rest:'60–90 s', sec:75, note:'Handflächen nach unten, deutlich leichter trainieren und Schwung aus den Ellbogen vermeiden.'},
+          {name:'Bauchmaschine', sets:2, reps:'10–15', rir:'1–2', rest:'60–90 s', sec:75, note:'Kontrollierte Beugung und konstante Spannung statt hektischer Wiederholungen.'}
+        ]
+      },
+      rest: {
+        label: 'Tag 3 / 6', title: 'Pause oder aktive Erholung', focus: 'Erholung unterstützen, nicht neues Training erfinden', type: 'Recovery', duration: '20–40 Min. optional', rest: true
+      },
+      day4: {
+        label: 'Tag 4', title: 'Oberkörper Volumen', focus: 'Zielmuskelgefühl · Rückenbreite · Klimmzugpraxis', duration: 'ca. 70–90 Min.', type: 'Volumen',
+        exercises: [
+          {name:'Unilaterale Brustpresse', sets:3, reps:'10–12', rir:'1–2', rest:'2 min', sec:120, note:'Seiten nacheinander kontrolliert ausführen. Brustspannung und gleiche ROM auf beiden Seiten priorisieren.'},
+          {name:'Klimmzüge mit Körpergewicht', sets:3, reps:'8–12', rir:'1–2', rest:'2–3 min', sec:150, note:'Mittlerer oder neutraler Griff. Saubere Technik, kein Kipping oder starkes Hochschaukeln. Gesamtwiederholungen steigern; bei 12/12/12 kleines Zusatzgewicht oder noch strengere Ausführung.'},
+          {name:'Butterfly / Pec Deck', sets:3, reps:'12–15', rir:'1–2', rest:'90–120 s', sec:105, note:'Kontrollierte Brustdehnung, aber nicht so tief, dass die vordere Schulter übernimmt.'},
+          {name:'Einarmiges Kabelrudern – latbetont', sets:2, reps:'10–15', rir:'1–2', rest:'90–120 s', sec:105, note:'Ellbogen eng halten und Richtung Hüfte ziehen. Das unterscheidet die Übung bewusst vom oberen-Rücken-Rudern am schweren Tag.'},
+          {name:'Kabelüberzüge am hohen Kabelzug', sets:1, reps:'12–20', rir:'1–2', rest:'60–90 s', sec:75, note:'Seil oder gerade Stange. Oberkörper leicht vorlehnen, Ellbogen nur leicht gebeugt und nahezu fix. Oberarme in einem Bogen Richtung Oberschenkel führen; kein Trizepsdrücken daraus machen.'},
+          {name:'Seitheben am Kabel hinter dem Körper', sets:4, reps:'12–20', rir:'1–2', rest:'60–90 s', sec:75, note:'Kontrolliert aus der gedehnten Position starten. Letzter Satz gelegentlich 0–1 RIR, solange die Technik sauber bleibt.'},
+          {name:'Butterfly Reverse', sets:2, reps:'12–20', rir:'1–2', rest:'60–90 s', sec:75, note:'Hintere Schulter gezielt führen und nicht mit Schwung aus dem Oberkörper arbeiten.'}
+        ]
+      },
+      day5: {
+        label: 'Tag 5', title: 'Unterkörper + Arme Volumen', focus: 'Hypertrophie · Arme · leichte Unterarmarbeit', duration: 'ca. 75–95 Min.', type: 'Volumen',
+        exercises: [
+          {name:'Quad-Hauptübung nach Wahl', sets:2, reps:'10–15', rir:'1–2', rest:'2–3 min', sec:150, note:'Reverse V-Squat, stabile Beinpresse, kniedominante Multipressen-Kniebeuge oder bulgarische Split Squats. Bei Bulgarian Split Squats gelten 2 Sätze je Bein.'},
+          {name:'Beinstrecken', sets:3, reps:'12–15', rir:'1–2', rest:'90–120 s', sec:105, note:'Kontrolliert strecken, oben kurz Spannung halten und die Hüfte im Polster lassen.'},
+          {name:'Beinbeugen liegend oder einbeinig', sets:3, reps:'10–15', rir:'1–2', rest:'90–120 s', sec:105, note:'Becken stabil halten und über die volle schmerzfreie ROM arbeiten.'},
+          {name:'Bayesian Cable Curl oder Schrägbankcurl', sets:3, reps:'10–15', rir:'1–2', rest:'90–120 s', sec:105, note:'Bewusst andere Bizepsposition als beim Preacher Curl; Fokus auf Belastung in verlängerter Position.'},
+          {name:'Trizepsdrücken am Kabel', sets:3, reps:'10–15', rir:'1–2', rest:'90–120 s', sec:105, note:'Schultern ruhig halten, vollständig strecken und nicht mit dem Oberkörper nachdrücken.'},
+          {name:'Wadenheben sitzend', sets:3, reps:'12–20', rir:'1–2', rest:'90–120 s', sec:105, note:'Langsam in die Dehnung, ohne federnde Umkehr.'},
+          {name:'Reverse Curls am Kabel – Obergriff', sets:2, reps:'10–15', rir:'1–2', rest:'60–90 s', sec:75, note:'Gerader Stangenaufsatz oder SZ-Griff. Handgelenke neutral, aus dem Ellbogen curlen. Fokus auf Brachioradialis und Brachialis.'},
+          {name:'Bauchmaschine', sets:2, reps:'10–15', rir:'1–2', rest:'60–90 s', sec:75, note:'Kontrolliert einrollen und den Bauch aktiv verkürzen.'}
+        ]
+      }
+    };
+
+    const cycle = [
+      {day:'Tag 1', title:'OK schwer', desc:'Brust, Rücken, Schulterbreite', icon:'↗', key:'day1'},
+      {day:'Tag 2', title:'UK + Arme schwer', desc:'Hinge, Quads, Arme, Unterarme', icon:'◆', key:'day2'},
+      {day:'Tag 3', title:'Aktive Erholung', desc:'Gehen, Fahrrad, locker', icon:'○', key:'rest', rest:true},
+      {day:'Tag 4', title:'OK Volumen', desc:'Klimmzüge, Lats, Brust, Delts', icon:'↟', key:'day4'},
+      {day:'Tag 5', title:'UK + Arme Volumen', desc:'Hypertrophie und Arme', icon:'◇', key:'day5'},
+      {day:'Tag 6', title:'Pause', desc:'Regeneration priorisieren', icon:'–', key:'rest', rest:true},
+      {day:'Tag 7', title:'Pause / Neustart', desc:'Nach Erholung entscheiden', icon:'⟳', key:'rest', rest:true}
+    ];
+
+    const volumeData = [
+      ['Rücken',12,'6 Klimmzug-Sätze + Rudern + Überzug'],
+      ['Brust',11,'Hohe Priorität für Ästhetik'],
+      ['Seitliche Schulter',8,'Bewusste Breiten-Priorität'],
+      ['Quadrizeps',8,'Solide und regenerierbar'],
+      ['Hamstrings','6 + Hinge','RDL erhöht den direkten Reiz'],
+      ['Bizeps',6,'Plus alle Zugübungen'],
+      ['Trizeps',6,'Plus alle Brustpressen'],
+      ['Unterarme',6,'4 Wrist Curls + 2 Reverse Curls'],
+      ['Waden',6,'Stehend + sitzend'],
+      ['Hintere Schulter',4,'Plus oberer-Rücken-Rudern'],
+      ['Bauch',4,'Bei sauberer Progression ausreichend']
+    ];
+
+    let selectedWorkout = localStorage.getItem('selectedWorkout') || 'day1';
+    let timerInterval = null;
+    let timerRemaining = 0;
+
+    function navigate(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === id));
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    document.querySelectorAll('[data-nav]').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.nav)));
+    document.querySelectorAll('[data-open-workout]').forEach(btn => btn.addEventListener('click', () => {
+      selectedWorkout = btn.dataset.openWorkout; localStorage.setItem('selectedWorkout', selectedWorkout); renderWorkoutTabs(); renderWorkout(); navigate('workout');
+    }));
+
+    function renderCycle() {
+      const grid = document.getElementById('cycleGrid');
+      grid.innerHTML = cycle.map((c,i) => `
+        <button class="cycle-card ${c.rest?'rest':''} ${selectedWorkout===c.key?'active-cycle':''}" data-cycle-key="${c.key}">
+          <span class="cycle-day">${c.day}</span>
+          <span class="cycle-icon">${c.icon}</span>
+          <span><strong>${c.title}</strong><small>${c.desc}</small></span>
+        </button>`).join('');
+      grid.querySelectorAll('[data-cycle-key]').forEach(btn => btn.addEventListener('click', () => {
+        selectedWorkout = btn.dataset.cycleKey; localStorage.setItem('selectedWorkout', selectedWorkout); renderCycle(); renderWorkoutTabs(); renderWorkout(); navigate('workout');
+      }));
+    }
+
+    function renderWorkoutTabs() {
+      const tabs = [
+        ['day1','Tag 1 · OK schwer'],['day2','Tag 2 · UK schwer'],['rest','Pause'],['day4','Tag 4 · OK Volumen'],['day5','Tag 5 · UK Volumen']
+      ];
+      const el = document.getElementById('workoutTabs');
+      el.innerHTML = tabs.map(([key,label]) => `<button class="seg-btn ${selectedWorkout===key?'active':''}" data-workout="${key}">${label}</button>`).join('');
+      el.querySelectorAll('[data-workout]').forEach(btn => btn.addEventListener('click', () => {
+        selectedWorkout = btn.dataset.workout; localStorage.setItem('selectedWorkout', selectedWorkout); renderWorkoutTabs(); renderWorkout(); renderCycle();
+      }));
+    }
+
+    function sessionKey() { return `checks_${selectedWorkout}`; }
+    function getChecks() { try { return JSON.parse(localStorage.getItem(sessionKey())) || {}; } catch { return {}; } }
+    function saveChecks(checks) { localStorage.setItem(sessionKey(), JSON.stringify(checks)); }
+
+    function renderWorkout() {
+      const w = workouts[selectedWorkout];
+      const content = document.getElementById('workoutContent');
+      if (w.rest) {
+        content.innerHTML = `
+          <div class="panel rest-view-card">
+            <div class="rest-icon">☁</div>
+            <div class="eyebrow">${w.label}</div>
+            <h2>${w.title}</h2>
+            <p class="panel-sub">20–40 Minuten locker bewegen, ohne daraus eine harte Cardioeinheit zu machen.</p>
+            <div class="rest-list">
+              <div class="rest-item"><b>Intensität</b><span>Niedrig bis moderat. Du solltest entspannt sprechen können.</span></div>
+              <div class="rest-item"><b>Optionen</b><span>Gehen, lockeres Fahrrad oder leichtes Laufband.</span></div>
+              <div class="rest-item"><b>Bei Hitze</b><span>Ausreichend trinken und Salz/Elektrolyte im Blick behalten.</span></div>
+              <div class="rest-item"><b>Skills</b><span>Optional 5–10 Minuten Technik, nie bis zur Ermüdung.</span></div>
+            </div>
+          </div>`;
+        return;
+      }
+      const checks = getChecks();
+      const totalSets = w.exercises.reduce((s,e)=>s+e.sets,0);
+      const doneSets = Object.values(checks).filter(Boolean).length;
+      const pct = Math.round(doneSets/totalSets*100);
+      content.innerHTML = `
+        <div class="workout-header">
+          <div>
+            <div class="eyebrow">${w.label} · ${w.type}</div>
+            <h2>${w.title}</h2>
+            <div class="workout-meta"><span class="pill">${w.focus}</span><span class="pill">${w.duration}</span><span class="pill">Ziel meist 1–2 RIR</span></div>
+          </div>
+          <div class="session-progress"><div class="progress-top"><span>Fortschritt</span><b>${doneSets}/${totalSets} Sätze</b></div><div class="session-bar"><span style="width:${pct}%"></span></div></div>
+        </div>
+        <div class="exercise-list">
+          ${w.exercises.map((e,idx) => {
+            const complete = Array.from({length:e.sets},(_,s)=>checks[`${idx}_${s}`]).every(Boolean);
+            return `<article class="exercise-card ${complete?'completed':''}">
+              <div class="exercise-main">
+                <div class="exercise-index">${String(idx+1).padStart(2,'0')}</div>
+                <div>
+                  <div class="exercise-title">${e.name}</div>
+                  <div class="exercise-stats">
+                    <span class="stat-chip"><strong>${e.displaySets||e.sets}</strong> Sätze</span>
+                    <span class="stat-chip"><strong>${e.reps}</strong> Wdh.</span>
+                    <span class="stat-chip"><strong>${e.rir}</strong> RIR</span>
+                    <span class="stat-chip"><strong>${e.rest}</strong> Pause</span>
+                  </div>
+                </div>
+                <div class="set-checks">
+                  ${Array.from({length:e.sets},(_,s)=>`<button class="set-check ${checks[`${idx}_${s}`]?'checked':''}" data-set="${idx}_${s}" aria-label="Satz ${s+1} abhaken">✓</button>`).join('')}
+                </div>
+              </div>
+              <div class="exercise-actions"><button class="link-btn" data-note="${idx}">Technik anzeigen</button><button class="timer-btn" data-timer="${e.sec}">⏱ ${e.rest}</button></div>
+              <div class="exercise-note" id="note-${idx}">${e.note}</div>
+            </article>`;
+          }).join('')}
+        </div>`;
+
+      content.querySelectorAll('[data-set]').forEach(btn => btn.addEventListener('click', () => {
+        const checksNow = getChecks(); checksNow[btn.dataset.set] = !checksNow[btn.dataset.set]; saveChecks(checksNow); renderWorkout();
+      }));
+      content.querySelectorAll('[data-note]').forEach(btn => btn.addEventListener('click', () => {
+        const note = document.getElementById(`note-${btn.dataset.note}`); note.classList.toggle('open'); btn.textContent = note.classList.contains('open') ? 'Technik schließen' : 'Technik anzeigen';
+      }));
+      content.querySelectorAll('[data-timer]').forEach(btn => btn.addEventListener('click', () => startTimer(Number(btn.dataset.timer))));
+    }
+
+    document.getElementById('resetSession').addEventListener('click', () => {
+      if (workouts[selectedWorkout].rest) return;
+      if (confirm('Alle abgehakten Sätze dieser Einheit zurücksetzen?')) { localStorage.removeItem(sessionKey()); renderWorkout(); }
+    });
+
+    function formatTime(sec) { const m=Math.floor(sec/60), s=sec%60; return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; }
+    function startTimer(sec) {
+      clearInterval(timerInterval); timerRemaining = sec;
+      const toast = document.getElementById('timerToast'); const text = document.getElementById('timerText');
+      toast.classList.add('show'); text.textContent = `Pause ${formatTime(timerRemaining)}`;
+      timerInterval = setInterval(() => {
+        timerRemaining--; text.textContent = `Pause ${formatTime(Math.max(0,timerRemaining))}`;
+        if (timerRemaining <= 0) { clearInterval(timerInterval); text.textContent = 'Pause vorbei – nächster Satz!'; if (navigator.vibrate) navigator.vibrate([180,90,180]); }
+      },1000);
+    }
+    document.getElementById('timerCancel').addEventListener('click', () => { clearInterval(timerInterval); document.getElementById('timerToast').classList.remove('show'); });
+
+    function renderVolumes() {
+      const max = 12;
+      document.getElementById('volumeGrid').innerHTML = volumeData.map(([name,sets,note]) => {
+        const numeric = parseInt(sets); const width = Math.min(100, numeric/max*100);
+        return `<div class="volume-card"><div class="volume-top"><b>${name}</b><span class="volume-number">${sets}</span></div><div class="volume-bar"><span style="width:${width}%"></span></div><div class="volume-note">${note}</div></div>`;
+      }).join('');
+    }
+
+    const trackerIds = ['heavyWeight','heavy1','heavy2','heavy3','volumeNote','volume1','volume2','volume3'];
+    trackerIds.forEach(id => {
+      const el = document.getElementById(id); el.value = localStorage.getItem(`tracker_${id}`) || '';
+      el.addEventListener('input', () => { localStorage.setItem(`tracker_${id}`,el.value); updateRecommendations(); });
+    });
+    function nums(ids) { return ids.map(id=>Number(document.getElementById(id).value)||0); }
+    function updateRecommendations() {
+      const h=nums(['heavy1','heavy2','heavy3']), v=nums(['volume1','volume2','volume3']);
+      const hr=document.getElementById('heavyRec'), vr=document.getElementById('volumeRec');
+      const hTotal=h.reduce((a,b)=>a+b,0), vTotal=v.reduce((a,b)=>a+b,0);
+      hr.classList.toggle('ready', h.every(x=>x>=8));
+      hr.textContent = h.every(x=>x>=8) ? 'Bereit: Bei sauberer Technik und 1–2 RIR Zusatzgewicht um etwa 1,25–2,5 kg erhöhen.' : hTotal ? `Aktuell ${hTotal} Gesamtwiederholungen. Nächstes Ziel: mindestens ${hTotal+1} bei gleicher Ausführung.` : 'Ziel: alle drei Sätze schrittweise auf 8 Wiederholungen bringen.';
+      vr.classList.toggle('ready', v.every(x=>x>=12));
+      vr.textContent = v.every(x=>x>=12) ? 'Bereit: Sehr kleines Zusatzgewicht testen oder die Ausführung bewusst noch strenger halten.' : vTotal ? `Aktuell ${vTotal} Gesamtwiederholungen. Nächstes Ziel: mindestens ${vTotal+1} sauber.` : 'Ziel: Gesamtwiederholungen steigern, bis 12 / 12 / 12 sauber erreicht sind.';
+    }
+
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme') || 'dark'; document.documentElement.dataset.theme = savedTheme;
+    themeToggle.textContent = savedTheme === 'dark' ? '☼' : '☾';
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next; localStorage.setItem('theme',next); themeToggle.textContent = next === 'dark' ? '☼' : '☾';
+    });
+
+    renderCycle(); renderWorkoutTabs(); renderWorkout(); renderVolumes(); updateRecommendations();
+  </script>
+</body>
+</html>
